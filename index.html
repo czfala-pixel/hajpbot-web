@@ -204,7 +204,7 @@
       </div>
       <div class="install-layout">
         <ol class="install-steps">
-          <li><span class="step-number">01</span><div><h3>Získej kód a připrav Node.js</h3><p>Kód stáhni z <span class="placeholder">[DOPLŇTE URL REPOZITÁŘE NEBO ZPŮSOB DISTRIBUCE]</span>. Nainstaluj Node.js 22.13 nebo novější.</p></div></li>
+          <li><span class="step-number">01</span><div><h3>Získej kód a připrav Node.js</h3><p>Získej zdrojový kód projektu a nainstaluj Node.js 22.13 nebo novější.</p></div></li>
           <li><span class="step-number">02</span><div><h3>Vytvoř Discord aplikaci</h3><p>V <a href="https://discord.com/developers/applications" target="_blank" rel="noopener noreferrer">Discord Developer Portalu</a> vytvoř aplikaci a bota. V nastavení zapni privilegovaný intent <code>GuildMembers</code>.</p></div></li>
           <li><span class="step-number">03</span><div><h3>Nainstaluj závislosti</h3><p>V kořenové složce projektu spusť:</p><pre><code>npm.cmd install</code></pre></div></li>
           <li><span class="step-number">04</span><div><h3>Nastav tajné hodnoty</h3><p>Zkopíruj <code>.env.example</code> do <code>.env</code>. Vyplň <code>DISCORD_TOKEN</code> a <code>DISCORD_CLIENT_ID</code>. Pro AI FAQ je potřeba ještě <code>GEMINI_API_KEY</code>. Klíče nikdy nevkládej do Gitu ani veřejného webu.</p></div></li>
@@ -216,11 +216,11 @@ npm.cmd run dev</code></pre><p>Kontrola typů: <code>npm.cmd run typecheck</code
           <h3>Ověř oprávnění.</h3>
           <p>Bot pro timeout potřebuje oprávnění Moderovat členy a správnou hierarchii rolí. Pro `/stats setup` potřebuje Spravovat kanály; pro soutěže, události a narozeninový kanál musí mít přístup k cílovému kanálu a příslušná oprávnění k odesílání.</p>
           <p>Pro pozvánku použij scopes <code>bot</code> a <code>applications.commands</code>.</p>
-          <div class="placeholder-block"><strong>Pozvánkový odkaz</strong><span class="placeholder">[DOPLŇTE OVĚŘENÝ INVITE LINK]</span></div>
+
           <div class="mini-note"><strong>Rychlý test:</strong> <code>DISCORD_GUILD_ID</code> může zrychlit registraci příkazů na testovacím serveru. Narozeniny používají jen den a měsíc. Databáze se ukládá do <code>data/hajpbot.sqlite</code> (nebo do cesty v <code>DB_PATH</code>).</div>
         </aside>
       </div>
-      <p class="hosting-note"><strong>Produkční hosting není v tomto projektu určen.</strong> Před spuštěním doplň skutečný hosting, správu tajemství, automatický restart a zálohování databáze. Nezveřejňuj token bota ani klíč Gemini.</p>
+      <p class="hosting-note"><strong>Produkční hosting bota není v tomto projektu určen.</strong> Před spuštěním zajisti vhodný hosting, bezpečnou správu tajemství, automatický restart a zálohování databáze. Nezveřejňuj token bota ani klíč Gemini.</p>
     </section>
 
 </main>
@@ -228,7 +228,7 @@ npm.cmd run dev</code></pre><p>Kontrola typů: <code>npm.cmd run typecheck</code
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p><span class="brand-mark brand-mark-small" aria-hidden="true">H/</span> HajpBot <span class="footer-muted">— přehled funkcí komunitního bota</span></p>
-      <p class="footer-muted">Provozovatel: <span class="placeholder">[DOPLŇTE JMÉNO / NÁZEV]</span></p>
+      <p class="footer-muted">Provozovatel: Hajp</p>
       <nav aria-label="Právní informace">
         <a href="/podminky/">Podmínky použití — návrh</a>
         <a href="/soukromi/">Ochrana soukromí — návrh</a>

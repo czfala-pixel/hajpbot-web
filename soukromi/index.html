@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111827">
-  <meta name="description" content="Pracovní návrh zásad ochrany osobních údajů HajpBotu. Obsahuje skutečné kategorie dat a místa, která musí provozovatel doplnit a ověřit.">
+  <meta name="description" content="Zásady ochrany osobních údajů HajpBotu. Popisují údaje zpracovávané při používání funkcí bota.">
   <title>Ochrana soukromí — návrh | HajpBot</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
@@ -29,12 +29,12 @@
     <div class="legal-heading">
       <p class="eyebrow">HAJPBOT / PRÁVNÍ INFORMACE</p>
       <h1>Ochrana <span>soukromí</span></h1>
-      <p class="legal-intro">Návrh popisuje údaje, které HajpBot zpracovává při použití svých funkcí, a uvádí, co musí provozovatel doplnit.</p>
+      <p class="legal-intro">Tyto zásady popisují údaje, které HajpBot zpracovává při použití svých funkcí.</p>
       <aside class="draft-banner" role="note" aria-label="Upozornění: pracovní návrh">
         <span class="draft-icon" aria-hidden="true">!</span>
         <div>
           <strong>Pracovní návrh — není připraven k použití jako finální zásady.</strong>
-          <p>Je třeba doplnit identitu a kontakt správce, právní základ každého účelu, retenční lhůty, hosting a zálohy a skutečné nastavení účtu Gemini. Ověřte také, kdo v konkrétním provozu určuje účely a prostředky zpracování.</p>
+          <p>Před zveřejněním ověř skutečné nastavení hostingu, záloh a účtu Gemini i to, kdo v konkrétním provozu určuje účely a prostředky zpracování.</p>
         </div>
       </aside>
     </div>
@@ -42,11 +42,10 @@
     <section class="operator-panel wrap" aria-labelledby="spravce">
       <h2 id="spravce">Správce osobních údajů</h2>
       <dl class="operator-list">
-        <div><dt>Jméno / název</dt><dd><span class="placeholder">[DOPLŇTE JMÉNO / NÁZEV PROVOZOVATELE]</span></dd></div>
-        <div><dt>Adresa / sídlo</dt><dd><span class="placeholder">[DOPLŇTE ADRESU / SÍDLO]</span></dd></div>
-        <div><dt>Kontakt pro soukromí</dt><dd><span class="placeholder">[DOPLŇTE KONTAKTNÍ E-MAIL]</span></dd></div>
-        <div><dt>IČO</dt><dd><span class="placeholder">[DOPLŇTE IČO, POKUD SE POUŽIJE / NEPOUŽIJE SE]</span></dd></div>
-        <div><dt>Datum účinnosti</dt><dd><span class="placeholder">[DOPLŇTE DATUM]</span></dd></div>
+        <div><dt>Jméno / název</dt><dd>Hajp</dd></div>
+        <div><dt>Adresa / sídlo</dt><dd>Home</dd></div>
+        <div><dt>Kontakt pro soukromí</dt><dd><a href="mailto:bot@hajp.fun">bot@hajp.fun</a></dd></div>
+        <div><dt>Datum účinnosti</dt><dd>1.1.2027</dd></div>
       </dl>
       <p class="small-note">Provozovatel musí pro jednotlivé účely potvrdit, zda je správcem, společným správcem nebo zpracovatelem. Tuto roli nelze určit pouze z kódu bota.</p>
     </section>
@@ -55,7 +54,7 @@
       <aside class="legal-aside" aria-label="Obsah stránky">
         <nav class="toc">
           <a href="#udaje">Jaké údaje zpracováváme</a>
-          <a href="#zaklady">Účely a právní základy</a>
+
           <a href="#uchovani">Uchování a výmaz</a>
           <a href="#prijemci">Příjemci údajů</a>
           <a href="#gemini">Google Gemini a AI FAQ</a>
@@ -70,61 +69,53 @@
         <section id="udaje">
           <p class="section-number">01 / ROZSAH ÚDAJŮ</p>
           <h2>Jaké údaje HajpBot zpracovává</h2>
-          <p>HajpBot používá Discord identifikátory a záznamy potřebné pro zapnuté příkazy. Databáze je soubor SQLite. Ve výchozím nastavení se ukládá do <code>data/hajpbot.sqlite</code>; provozovatel může cestu změnit proměnnou <code>DB_PATH</code>. Skutečné umístění serveru a přístup k souboru zatím nejsou doplněny.</p>
+          <p>HajpBot používá Discord identifikátory a záznamy potřebné pro zapnuté příkazy. Databáze je soubor SQLite. Ve výchozím nastavení se ukládá do <code>data/hajpbot.sqlite</code>; provozovatel může cestu změnit proměnnou <code>DB_PATH</code>. Přístup k databázovému souboru mají osoby s přístupem k provoznímu prostředí.</p>
           <div class="table-wrap">
             <table>
-              <caption class="small-note">Přehled kategorií údajů, účelů a nedoplněných právních základů</caption>
+              <caption class="small-note">Přehled kategorií údajů a účelů</caption>
               <thead>
-                <tr><th scope="col">Funkce</th><th scope="col">Údaje</th><th scope="col">Účel</th><th scope="col">Právní základ</th></tr>
+                <tr><th scope="col">Funkce</th><th scope="col">Údaje</th><th scope="col">Účel</th></tr>
               </thead>
               <tbody>
                 <tr>
                   <th scope="row">Identifikace a nastavení serveru</th>
                   <td>Discord ID uživatele a serveru; podle příkazu také ID kanálu nebo zprávy, nastavení XP a časové pásmo.</td>
                   <td>Propojit účet s daty serveru a zajistit fungování příkazů.</td>
-                  <td><span class="placeholder">[DOPLŇTE]</span></td>
                 </tr>
                 <tr>
                   <th scope="row">XP a virtuální ekonomika</th>
                   <td>XP, úroveň a čas poslední odměny; zůstatky, denní nároky, převody, transakce, nabídka obchodu a inventář.</td>
                   <td>Vypočítat postup a provozovat herní ekonomiku.</td>
-                  <td><span class="placeholder">[DOPLŇTE]</span></td>
                 </tr>
                 <tr>
                   <th scope="row">Narozeniny</th>
                   <td>Den a měsíc narození bez roku; ID serveru a uživatele; oznamovací kanál, časové pásmo a stav oznámení.</td>
                   <td>Naplánovat narozeninová oznámení. Rok narození se neukládá.</td>
-                  <td><span class="placeholder">[DOPLŇTE]</span></td>
                 </tr>
                 <tr>
                   <th scope="row">Hlasové statistiky</th>
                   <td>ID uživatele, serveru a hlasového kanálu; časové značky relace a celkový počet sekund.</td>
                   <td>Zobrazit souhrn hlasového času a žebříček. Bot nezpracovává zvuk ani přepis řeči.</td>
-                  <td><span class="placeholder">[DOPLŇTE]</span></td>
                 </tr>
                 <tr>
                   <th scope="row">Moderace</th>
                   <td>Cílový uživatel, moderátor, typ zásahu, důvod, stav, čas a případná doba timeoutu; text interní poznámky a její autor.</td>
                   <td>Vést evidenci případů a interní moderátorskou dokumentaci.</td>
-                  <td><span class="placeholder">[DOPLŇTE]</span></td>
                 </tr>
                 <tr>
                   <th scope="row">Soutěže a události</th>
                   <td>Pořadatel, kanál, název, popisek, cena a termín; účastník, výsledek losování a RSVP „going/maybe“.</td>
                   <td>Spravovat soutěže, výherce, události a potvrzení účasti.</td>
-                  <td><span class="placeholder">[DOPLŇTE]</span></td>
                 </tr>
                 <tr>
                   <th scope="row">AI FAQ</th>
                   <td>Text podkladů FAQ nastavených správcem a čas jejich poslední změny; otázka uživatele pro jednotlivé volání Gemini.</td>
                   <td>Udržovat serverové FAQ a odpovídat na otázky podle něj.</td>
-                  <td><span class="placeholder">[DOPLŇTE]</span></td>
                 </tr>
                 <tr>
                   <th scope="row">Plakáty „Hledá se“</th>
                   <td>Stav souhlasu; při tvorbě zobrazované jméno a profilový obrázek načtený z Discordu.</td>
                   <td>Ověřit souhlas a jednorázově sestavit zábavný plakát. Obrázek se vrací do Discordu; do databáze se neukládá jako samostatný záznam.</td>
-                  <td><span class="placeholder">[DOPLŇTE]</span></td>
                 </tr>
               </tbody>
             </table>
@@ -135,68 +126,54 @@
           </div>
         </section>
 
-        <section id="zaklady" class="critical-section">
-          <p class="section-number">02 / PRÁVNÍ DŮVODY</p>
-          <h2>Účely a právní základy</h2>
-          <p>Uvedené účely odpovídají funkcím bota. Konkrétní právní základ se může lišit podle provozovatele, serveru a způsobu nasazení. Správce ho musí určit pro každou kategorii a potvrdit, že je vhodný. V tomto dokumentu nesmí zůstat obecný odhad místo skutečného rozhodnutí.</p>
-          <p><span class="placeholder">[DOPLŇTE PRÁVNÍ ZÁKLAD KE KAŽDÉMU ÚČELU A OVĚŘTE, ZDA JE PROVOZOVATEL SPRÁVCEM ČI ZPRACOVATELEM]</span></p>
-        </section>
-
         <section id="uchovani">
-          <p class="section-number">03 / UCHOVÁNÍ A VÝMAZ</p>
+          <p class="section-number">02 / UCHOVÁNÍ A VÝMAZ</p>
           <h2>Jak dlouho údaje uchováváme</h2>
           <p>Současný kód nemá jednotnou automatickou dobu uchování pro všechny záznamy. Některé údaje lze odstranit příkazem. To samo neurčuje dobu uchování souvisejících záznamů, logů nebo záloh. Níže uvedené lhůty musí provozovatel stanovit a technicky dodržovat.</p>
-          <div class="retention-list">
-            <div><strong>Narozeniny</strong><span>Člen může údaj odstranit příkazem <code>/birthday remove</code>. Doba uchování souvisejících oznámení, logů a záloh: <span class="placeholder">[DOPLŇTE]</span>.</span></div>
-            <div><strong>FAQ podklady</strong><span>Správce je může nahradit příkazem <code>/faq set</code> nebo odstranit přes <code>/faq clear</code>. Doba uchování v zálohách a provozních logách: <span class="placeholder">[DOPLŇTE]</span>.</span></div>
-            <div><strong>Souhlas k plakátu</strong><span>Člen může souhlas odvolat příkazem <code>/wanted optout</code>; záznam se přepne na vypnuto. Doba uchování tohoto stavu: <span class="placeholder">[DOPLŇTE]</span>.</span></div>
-            <div><strong>XP, ekonomika, moderace, soutěže, RSVP a hlasové statistiky</strong><span>Provozovatel musí doplnit pravidla a konkrétní lhůty výmazu pro každou kategorii. <span class="placeholder">[DOPLŇTE]</span></span></div>
-            <div><strong>Hosting, logy a zálohy</strong><span>Poskytovatel, umístění a doba rotace: <span class="placeholder">[DOPLŇTE HOSTING, REGION A RETENČNÍ LHŮTY]</span>.</span></div>
-          </div>
-          <p>HajpBot nemá doložený samoobslužný příkaz pro úplný výmaz všech kategorií dat. Žádosti o výmaz a jejich případná omezení musí provozovatel vyřizovat podle použitelného práva.</p>
+          <p>Člen může narozeniny odstranit příkazem <code>/birthday remove</code> a správce může smazat podklady FAQ příkazem <code>/faq clear</code>. Úplný samoobslužný výmaz všech kategorií není k dispozici. Doba uchování údajů, logů a záloh závisí na skutečném nastavení provozu a hostingu.</p>
         </section>
 
         <section id="prijemci">
-          <p class="section-number">04 / PŘÍJEMCI ÚDAJŮ</p>
+          <p class="section-number">03 / PŘÍJEMCI ÚDAJŮ</p>
           <h2>Komu se údaje předávají</h2>
           <ul>
             <li><strong>Discord:</strong> bot přijímá interakce a používá Discord API. Výstupy příkazů mohou být soukromé nebo zveřejněné v kanálu podle funkce a nastavení.</li>
             <li><strong>Google:</strong> při použití <code>/faq ask</code> se text FAQ a otázka předají Google Gemini API.</li>
             <li><strong>Provozovatel a správci serveru:</strong> osoba spravující aplikaci a databázový soubor může mít technický přístup k uloženým údajům. Moderátoři mohou zobrazit příslušné poznámky a případy podle oprávnění Discordu.</li>
-            <li><strong>Hosting a zálohování:</strong> <span class="placeholder">[DOPLŇTE NÁZEV POSKYTOVATELE, JEHO ÚLOHU, ZEMI / REGION, ZÁLOHY A PŘÍPADNÉ PŘEDÁNÍ MIMO EHP]</span>.</li>
+            <li><strong>Hosting a zálohování:</strong> poskytovatel hostingu může zpracovávat technické údaje potřebné k provozu podle svých podmínek.</li>
           </ul>
         </section>
 
         <section id="gemini" class="critical-section">
-          <p class="section-number">05 / AI FAQ</p>
+          <p class="section-number">04 / AI FAQ</p>
           <h2>Google Gemini a otázky uživatelů</h2>
           <p>Při použití <code>/faq ask</code> HajpBot předává Google Gemini API text podkladů FAQ a položenou otázku. Aplikace používá Interactions API s parametrem <code>store: false</code>. Neuchovává navázanou historii na straně aplikace, nepoužívá nástroje a dotaz ani odpověď záměrně nevkládá do vlastní SQLite databáze.</p>
           <p><code>store: false</code> samo o sobě nezaručuje, že Google neprovádí žádné další zpracování nebo dočasné uchování. Použitelné podmínky, bezpečnostní logování, zpracování obsahu, region a doby uchování závisí mimo jiné na skutečném účtu a fakturačním režimu. Provozovatel musí tyto údaje ověřit před zapnutím AI FAQ a aktualizovat zásady podle reálného nastavení.</p>
-          <p><span class="placeholder">[DOPLŇTE A OVĚŘTE: REŽIM GEMINI, FAKTURAČNÍ PROJEKT, POUŽITELNÉ PODMÍNKY, CÍLOVOU VĚKOVOU SKUPINU A PŘÍPADNÉ PŘEDÁNÍ DAT]</span></p>
+
           <p>Do FAQ nevkládej citlivé, důvěrné ani nepotřebné osobní údaje. Další informace poskytují aktuální dokumenty Google: <a href="https://aistudio.google.com/docs/terms" target="_blank" rel="noopener noreferrer">doplňující podmínky Gemini API</a> a <a href="https://aistudio.google.com/docs/zdr" target="_blank" rel="noopener noreferrer">informace o Zero Data Retention</a>.</p>
         </section>
 
         <section id="web">
-          <p class="section-number">06 / INFORMAČNÍ WEB</p>
+          <p class="section-number">05 / INFORMAČNÍ WEB</p>
           <h2>Údaje při návštěvě tohoto webu</h2>
           <p>Stránky jsou připravené jako statický obsah. Nemají vlastní formulář, externí písmo, vlastní cookies ani vloženou analytiku. Platformní analytika webu je vypnutá. Web zobrazuje odznak Manus; jeho skript nebo hostingová či CDN vrstva mohou zpracovávat technické údaje, například IP adresu, požadovanou stránku a čas požadavku.</p>
-          <p>Skutečný poskytovatel, umístění a doba uchování technických logů zatím nejsou doplněny: <span class="placeholder">[DOPLŇTE HOSTING / CDN, TECHNICKÉ LOGY, COOKIES A DOBU UCHOVÁNÍ PO OVĚŘENÍ NASAZENÉ STRÁNKY]</span>. Kliknutím na externí odkaz přejdeš na web třetí strany, který se řídí vlastními zásadami.</p>
+          <p>Konkrétní technické údaje, například rozsah logování a jejich uchování, závisí na poskytovateli hostingu. Kliknutím na externí odkaz přejdeš na web třetí strany, který se řídí vlastními zásadami.</p>
         </section>
 
         <section id="prava">
-          <p class="section-number">07 / PRÁVA</p>
+          <p class="section-number">06 / PRÁVA</p>
           <h2>Vaše práva a žádosti</h2>
           <p>V rozsahu stanoveném GDPR můžeš požádat o přístup k osobním údajům a informace o jejich zpracování, opravu nepřesností, výmaz nebo omezení zpracování. Za podmínek stanovených právem můžeš vznést námitku nebo požadovat přenositelnost. Souhlas můžeš odvolat, pokud je konkrétní zpracování založeno na souhlasu. Odvolání nemá vliv na zákonnost dřívějšího zpracování.</p>
-          <p>Žádost pošli na <span class="placeholder">[DOPLŇTE KONTAKTNÍ E-MAIL PRO OCHRANU SOUKROMÍ]</span>. Provozovatel musí nastavit způsob ověření totožnosti, vyřízení žádosti a postup pro údaje v zálohách nebo u zpracovatelů. Údaje zveřejněné v Discordu mohou podléhat samostatnému řízení a podmínkám Discordu.</p>
-          <p>Právní podklad: <a href="https://eur-lex.europa.eu/legal-content/CS/ALL/?uri=celex:32016R0679" target="_blank" rel="noopener noreferrer">obecné nařízení o ochraně osobních údajů (GDPR)</a>. Konkrétní práva závisí na účelu a okolnostech zpracování.</p>
+          <p>Žádost pošli na <a href="mailto:bot@hajp.fun">bot@hajp.fun</a>. Provozovatel musí nastavit způsob ověření totožnosti, vyřízení žádosti a postup pro údaje v zálohách nebo u zpracovatelů. Údaje zveřejněné v Discordu mohou podléhat samostatnému řízení a podmínkám Discordu.</p>
+          <p>Text GDPR: <a href="https://eur-lex.europa.eu/legal-content/CS/ALL/?uri=celex:32016R0679" target="_blank" rel="noopener noreferrer">obecné nařízení o ochraně osobních údajů</a>. Konkrétní práva závisí na účelu a okolnostech zpracování.</p>
         </section>
 
         <section id="kontakt">
-          <p class="section-number">08 / KONTAKT A DOZOR</p>
+          <p class="section-number">07 / KONTAKT A DOZOR</p>
           <h2>Jak nás kontaktovat</h2>
-          <p>Správce: <span class="placeholder">[DOPLŇTE JMÉNO / NÁZEV A ADRESU]</span>. E-mail: <span class="placeholder">[DOPLŇTE KONTAKTNÍ E-MAIL]</span>.</p>
+          <p>Správce: Hajp, Home. E-mail: <a href="mailto:bot@hajp.fun">bot@hajp.fun</a>.</p>
           <p>Pokud se domníváš, že jsou tvoje údaje zpracovávány v rozporu s právními předpisy, můžeš podat stížnost u příslušného dozorového úřadu. V České republice je jím <a href="https://uoou.gov.cz/online-formular-pro-podani-stiznosti-na-poruseni-predpisu-na-ochranu-osobnich-udaju" target="_blank" rel="noopener noreferrer">Úřad pro ochranu osobních údajů</a>.</p>
-          <p class="source-note">Účinnost těchto zásad: <span class="placeholder">[DOPLŇTE DATUM]</span>. Před použitím doplňte všechna označená místa a ověřte text podle skutečného provozu HajpBotu, hostingu a účtu Gemini.</p>
+          <p class="source-note">Účinnost těchto zásad: 1.1.2027. Před zveřejněním ověř skutečný provoz HajpBotu, hosting a nastavení účtu Gemini.</p>
         </section>
       </article>
     </div>
