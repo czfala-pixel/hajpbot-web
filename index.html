@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="HajpBot pomáhá s moderací, XP, virtuální ekonomikou, soutěžemi, událostmi a AI FAQ na českém Discord serveru.">
+  <title>HajpBot — nástroje pro komunitní Discord server</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="HajpBot — úvodní stránka">
+        <span class="brand-mark" aria-hidden="true">H/</span>
+        <span class="brand-name">HajpBot</span>
+        <span class="brand-note">komunitní nástroje</span>
+      </a>
+      <nav class="site-nav" aria-label="Hlavní navigace">
+        <a href="#funkce">Funkce</a>
+        <a href="#prikazy">Příkazy</a>
+        <a href="#instalace">Instalace</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Discord bot · česká komunita</p>
+        <h1 id="hero-title">Méně rutiny.<br><span>Více serveru.</span></h1>
+        <p class="hero-lede">HajpBot spojuje moderaci, přehledy, komunitní hry a serverové FAQ do jednoho českého bota.</p>
+        <div class="button-row">
+          <a class="button button-primary" href="#prikazy">Prohlédnout příkazy <span aria-hidden="true">↘</span></a>
+          <a class="button button-quiet" href="#instalace">Jak ho připravit</a>
+        </div>
+        <p class="hero-footnote">Žádné sliby navíc: níže je přehled funkcí, které jsou v aktuálním kódu.</p>
+      </div>
+      <aside class="terminal-card" aria-label="Ukázka příkazů HajpBotu">
+        <div class="terminal-top"><span>HAJPBOT / PŘEHLED</span><span class="terminal-status"><i></i> připraveno</span></div>
+        <div class="terminal-line"><span>01</span><code>/mod timeout</code><b>moderace</b></div>
+        <div class="terminal-line"><span>02</span><code>/stats voice-top</code><b>statistiky</b></div>
+        <div class="terminal-line"><span>03</span><code>/giveaway create</code><b>soutěže</b></div>
+        <div class="terminal-line"><span>04</span><code>/faq ask</code><b>AI FAQ</b></div>
+        <div class="terminal-bottom"><span>17 příkazových skupin</span><span>vše v češtině ↗</span></div>
+      </aside>
+    </section>
+
+<section class="section wrap" id="funkce" aria-labelledby="funkce-title">
+      <div class="section-heading">
+        <p class="eyebrow">01 / Co dělá</p>
+        <h2 id="funkce-title">Nástroje pro běžný provoz serveru.</h2>
+        <p>Správa, přehledy i zábava. Funkce běží přes Discord příkazy a oprávnění.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-wide">
+          <span class="feature-index">A / SPRÁVA</span>
+          <h3>Moderace s kontextem</h3>
+          <p>Interní poznámky, přehled případů a timeouty. Záznam obsahuje důvod zadaný moderátorem — do poznámek proto nepatří citlivé údaje.</p>
+          <a href="#prikazy">Příkazy pro moderaci <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index">B / POSTUP</span>
+          <h3>XP a žebříček</h3>
+          <p>Členové získávají zkušenosti, sledují úroveň a porovnají si postup na serveru.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index">C / VIRTUÁLNÍ EKONOMIKA</span>
+          <h3>Mince, obchod, inventář</h3>
+          <p>Denní odměna, převody mezi členy a serverový obchod. Mince jsou pouze body — nemají peněžní hodnotu.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index">D / KOMUNITA</span>
+          <h3>Soutěže a události</h3>
+          <p>Giveaway s tlačítkem účasti a náhodným losováním; události s odpověďmi „Zúčastním se“ a „Možná“.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index">E / PŘEHLED</span>
+          <h3>Narozeniny a statistiky</h3>
+          <p>Automatická narozeninová oznámení, počítadlo členů a souhrn času ve voice kanálech.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index">F / ZÁBAVA</span>
+          <h3>Fakta a plakáty</h3>
+          <p>Náhodná fakta se zdrojem a vtipný plakát „Hledá se“. Plakát o jiném členovi lze vytvořit jen s jeho souhlasem.</p>
+        </article>
+        <article class="feature-card feature-ai">
+          <span class="feature-index">G / FAQ + GEMINI</span>
+          <h3>Odpovědi z podkladů serveru</h3>
+          <p>Správce vloží pravidla a FAQ; člen položí otázku a dostane soukromou odpověď. Otázka i FAQ se při této funkci odesílají do Google Gemini API.</p>
+        </article>
+      </div>
+      <p class="music-note"><span aria-hidden="true">//</span> Hudební přehrávač v aktuální verzi implementován není. Žádné příkazy pro Spotify, YouTube, Deezer ani Apple Music tu proto neslibujeme.</p>
+    </section>
+
+    <section class="section command-section" id="prikazy" aria-labelledby="prikazy-title">
+      <div class="wrap">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">02 / Příkazový řádek</p>
+            <h2 id="prikazy-title">Všechny aktuální příkazy.</h2>
+            <p>Seznam odpovídá zdrojovému kódu HajpBotu. Volitelné argumenty jsou v hranatých závorkách.</p>
+          </div>
+          <span class="count-badge">17 skupin / 36 variant</span>
+        </div>
+        <div class="command-grid">
+          <article class="command-card">
+            <h3><span>01</span> Základní</h3>
+            <ul class="command-list">
+              <li><code>/ping</code><span>Ověří, zda bot odpovídá.</span></li>
+              <li><code>/help</code><span>Zobrazí dostupné příkazy.</span></li>
+            </ul>
+          </article>
+          <article class="command-card">
+            <h3><span>02</span> XP a úrovně</h3>
+            <ul class="command-list">
+              <li><code>/level [user]</code><span>Zobrazí úroveň člena a postup k další.</span></li>
+              <li><code>/leaderboard</code><span>Žebříček XP serveru.</span></li>
+            </ul>
+          </article>
+          <article class="command-card">
+            <h3><span>03</span> Moderace</h3>
+            <ul class="command-list">
+              <li><code>/mod note add user text</code><span>Přidá soukromou poznámku.</span></li>
+              <li><code>/mod note list user</code><span>Zobrazí posledních 10 poznámek.</span></li>
+              <li><code>/mod case list user</code><span>Zobrazí posledních 10 případů.</span></li>
+              <li><code>/mod timeout user minutes reason</code><span>Timeout na 1–40&nbsp;320 minut a zápis případu.</span></li>
+            </ul>
+          </article>
+          <article class="command-card">
+            <h3><span>04</span> Ekonomika</h3>
+            <ul class="command-list">
+              <li><code>/balance [user]</code><span>Zobrazí zůstatek virtuálních mincí.</span></li>
+              <li><code>/daily</code><span>Vyzvedne denní odměnu 100 mincí (obnova o půlnoci UTC).</span></li>
+              <li><code>/pay user amount</code><span>Převede mince jinému členovi serveru.</span></li>
+              <li><code>/shop list</code><span>Zobrazí nabídku obchodu.</span></li>
+              <li><code>/shop buy sku [quantity]</code><span>Koupí předmět; počet kusů je 1–99.</span></li>
+              <li><code>/shop add sku name price [stock] [description]</code><span>Přidá položku; vyžaduje Spravovat server.</span></li>
+              <li><code>/inventory [user]</code><span>Zobrazí zakoupené předměty.</span></li>
+            </ul>
+          </article>
+          <article class="command-card">
+            <h3><span>05</span> Narozeniny</h3>
+            <ul class="command-list">
+              <li><code>/birthday set month day</code><span>Uloží den a měsíc; rok narození se neukládá.</span></li>
+              <li><code>/birthday remove</code><span>Smaže uložené narozeniny na serveru.</span></li>
+              <li><code>/birthday config channel timezone</code><span>Nastaví kanál a časové pásmo; vyžaduje Spravovat server.</span></li>
+            </ul>
+          </article>
+          <article class="command-card">
+            <h3><span>06</span> Statistiky</h3>
+            <ul class="command-list">
+              <li><code>/stats setup</code><span>Nastaví dynamická počítadla; správce potřebuje Spravovat server a bot Spravovat kanály.</span></li>
+              <li><code>/stats members</code><span>Vypíše počet členů serveru.</span></li>
+              <li><code>/stats voice [user]</code><span>Zobrazí evidovaný čas ve voice kanálech.</span></li>
+              <li><code>/stats voice-top</code><span>Žebříček deseti nejvyšších hlasových časů.</span></li>
+            </ul>
+          </article>
+          <article class="command-card">
+            <h3><span>07</span> Soutěže</h3>
+            <ul class="command-list">
+              <li><code>/giveaway create prize minutes winners channel</code><span>Vytvoří soutěž na 5–10&nbsp;080 minut pro 1–10 výherců.</span></li>
+              <li><code>/giveaway list</code><span>Vypíše probíhající soutěže.</span></li>
+              <li><code>/giveaway end id</code><span>Ukončí soutěž a vylosuje výherce.</span></li>
+              <li><code>/giveaway reroll id</code><span>Vylosuje dalšího dosud nevybraného účastníka.</span></li>
+            </ul>
+          </article>
+          <article class="command-card">
+            <h3><span>08</span> Události</h3>
+            <ul class="command-list">
+              <li><code>/event create title when channel [description]</code><span>Naplánuje událost; datum musí obsahovat časové pásmo.</span></li>
+              <li><code>/event list</code><span>Zobrazí nadcházející události.</span></li>
+              <li><code>/event cancel id</code><span>Zruší událost jako pořadatel nebo správce.</span></li>
+            </ul>
+          </article>
+          <article class="command-card">
+            <h3><span>09</span> Zábava</h3>
+            <ul class="command-list">
+              <li><code>/fact</code><span>Vybere ověřený fakt se zdrojem.</span></li>
+              <li><code>/wanted optin</code><span>Povolí plakáty o sobě.</span></li>
+              <li><code>/wanted optout</code><span>Odvolá souhlas s plakáty o sobě.</span></li>
+              <li><code>/wanted make [user] [reason]</code><span>Vytvoří plakát z avatara a předpřipraveného žertu.</span></li>
+            </ul>
+          </article>
+          <article class="command-card">
+            <h3><span>10</span> AI FAQ</h3>
+            <ul class="command-list">
+              <li><code>/faq set content</code><span>Nastaví podklady do 5&nbsp;000 znaků; Spravovat server.</span></li>
+              <li><code>/faq ask question</code><span>Položí otázku do 1&nbsp;000 znaků; odpověď přijde soukromě.</span></li>
+              <li><code>/faq clear</code><span>Smaže podklady; Spravovat server.</span></li>
+            </ul>
+          </article>
+        </div>
+        <p class="command-footnote">Příkazy jsou dostupné na serveru Discord. Jejich použití závisí na oprávněních uživatele, bota a jeho rolích.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="instalace" aria-labelledby="instalace-title">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Nasazení</p>
+        <h2 id="instalace-title">Připrav bota krok za krokem.</h2>
+        <p>Tento návod je pro provozovatele, který má přístup ke zdrojovému kódu. Členové serveru kód ani Node.js instalovat nemusí.</p>
+      </div>
+      <div class="install-layout">
+        <ol class="install-steps">
+          <li><span class="step-number">01</span><div><h3>Získej kód a připrav Node.js</h3><p>Kód stáhni z <span class="placeholder">[DOPLŇTE URL REPOZITÁŘE NEBO ZPŮSOB DISTRIBUCE]</span>. Nainstaluj Node.js 22.13 nebo novější.</p></div></li>
+          <li><span class="step-number">02</span><div><h3>Vytvoř Discord aplikaci</h3><p>V <a href="https://discord.com/developers/applications" target="_blank" rel="noopener noreferrer">Discord Developer Portalu</a> vytvoř aplikaci a bota. V nastavení zapni privilegovaný intent <code>GuildMembers</code>.</p></div></li>
+          <li><span class="step-number">03</span><div><h3>Nainstaluj závislosti</h3><p>V kořenové složce projektu spusť:</p><pre><code>npm.cmd install</code></pre></div></li>
+          <li><span class="step-number">04</span><div><h3>Nastav tajné hodnoty</h3><p>Zkopíruj <code>.env.example</code> do <code>.env</code>. Vyplň <code>DISCORD_TOKEN</code> a <code>DISCORD_CLIENT_ID</code>. Pro AI FAQ je potřeba ještě <code>GEMINI_API_KEY</code>. Klíče nikdy nevkládej do Gitu ani veřejného webu.</p></div></li>
+          <li><span class="step-number">05</span><div><h3>Nasazení příkazů a spuštění</h3><p>Nejprve zaregistruj slash příkazy, potom spusť vývojovou verzi:</p><pre><code>npm.cmd run deploy:commands
+npm.cmd run dev</code></pre><p>Kontrola typů: <code>npm.cmd run typecheck</code>. Spuštění bez režimu watch: <code>npm.cmd run start</code>.</p></div></li>
+        </ol>
+        <aside class="install-side">
+          <span class="feature-index">PŘED PŘIDÁNÍM NA SERVER</span>
+          <h3>Ověř oprávnění.</h3>
+          <p>Bot pro timeout potřebuje oprávnění Moderovat členy a správnou hierarchii rolí. Pro `/stats setup` potřebuje Spravovat kanály; pro soutěže, události a narozeninový kanál musí mít přístup k cílovému kanálu a příslušná oprávnění k odesílání.</p>
+          <p>Pro pozvánku použij scopes <code>bot</code> a <code>applications.commands</code>.</p>
+          <div class="placeholder-block"><strong>Pozvánkový odkaz</strong><span class="placeholder">[DOPLŇTE OVĚŘENÝ INVITE LINK]</span></div>
+          <div class="mini-note"><strong>Rychlý test:</strong> <code>DISCORD_GUILD_ID</code> může zrychlit registraci příkazů na testovacím serveru. Narozeniny používají jen den a měsíc. Databáze se ukládá do <code>data/hajpbot.sqlite</code> (nebo do cesty v <code>DB_PATH</code>).</div>
+        </aside>
+      </div>
+      <p class="hosting-note"><strong>Produkční hosting není v tomto projektu určen.</strong> Před spuštěním doplň skutečný hosting, správu tajemství, automatický restart a zálohování databáze. Nezveřejňuj token bota ani klíč Gemini.</p>
+    </section>
+
+</main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><span class="brand-mark brand-mark-small" aria-hidden="true">H/</span> HajpBot <span class="footer-muted">— přehled funkcí komunitního bota</span></p>
+      <p class="footer-muted">Provozovatel: <span class="placeholder">[DOPLŇTE JMÉNO / NÁZEV]</span></p>
+      <nav aria-label="Právní informace">
+        <a href="/podminky/">Podmínky použití — návrh</a>
+        <a href="/soukromi/">Ochrana soukromí — návrh</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
